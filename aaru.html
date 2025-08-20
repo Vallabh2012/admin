@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nova — Simple Modern Website</title>
+  <meta name="description" content="A clean, responsive one‑page website starter you can edit fast." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1020;
+      --card: #111831;
+      --muted: #8ea3bf;
+      --text: #e8eefc;
+      --acc: #6aa6ff;
+      --acc2: #b4f5d1;
+      --ring: rgba(106,166,255,.45);
+      --shadow: 0 10px 30px rgba(0,0,0,.3);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,sans-serif; color:var(--text); background:radial-gradient(1200px 800px at 80% -10%, #182448 0%, rgba(24,36,72,0) 60%),
+      radial-gradient(900px 600px at -10% 10%, #0f2f2f 0%, rgba(15,47,47,0) 55%), var(--bg);}
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin-inline:auto; padding:0 20px}
+    header{position:sticky; top:0; z-index:20; backdrop-filter:saturate(140%) blur(8px); background:linear-gradient(180deg, rgba(11,16,32,.9), rgba(11,16,32,.6)); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.5px}
+    .logo{width:28px; height:28px; border-radius:8px; background:conic-gradient(from 210deg, var(--acc), #9a7bff, #ff7ab6, var(--acc)); box-shadow:0 0 0 2px rgba(255,255,255,.06)}
+    .links{display:flex; gap:18px}
+    .links a{opacity:.9}
+    .cta{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; background:linear-gradient(180deg, var(--acc), #4a86ff); color:#061027; font-weight:700; border-radius:12px; box-shadow:var(--shadow); border:1px solid rgba(255,255,255,.2)}
+    .menu-btn{display:none; padding:8px 10px; border:1px solid rgba(255,255,255,.12); border-radius:12px; background:rgba(255,255,255,.03)}
+
+    .hero{display:grid; grid-template-columns:1.1fr .9fr; gap:26px; align-items:center; padding:60px 0 40px}
+    .eyebrow{display:inline-flex; gap:8px; align-items:center; padding:6px 10px; border-radius:999px; background:rgba(106,166,255,.12); border:1px solid var(--ring); color:var(--acc)}
+    .title{font-size: clamp(32px, 6vw, 54px); line-height:1.05; margin:14px 0}
+    .subtitle{color:var(--muted); font-size: clamp(16px, 2vw, 18px)}
+    .actions{margin-top:22px; display:flex; gap:12px; flex-wrap:wrap}
+    .btn{padding:12px 16px; border-radius:12px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.04); color:var(--text); font-weight:600}
+    .btn.secondary{background:linear-gradient(180deg, rgba(180,245,209,.25), rgba(180,245,209,.08)); border-color:rgba(180,245,209,.35)}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.1); border-radius:var(--radius); box-shadow:var(--shadow)}
+    .mock{aspect-ratio:4/3; border-radius:var(--radius); background:radial-gradient(120% 120% at 10% 10%, #21325f, #0e162d); position:relative; overflow:hidden;}
+    .bubble{position:absolute; inset:auto; border-radius:14px; padding:10px 12px; font-size:14px; border:1px solid rgba(255,255,255,.18); background:rgba(11,16,32,.6); backdrop-filter:blur(6px)}
+    .bubble.a{top:14%; left:10%}
+    .bubble.b{bottom:18%; right:10%}
+
+    .features{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin:24px 0}
+    .feature{padding:18px; display:flex; gap:14px}
+    .icon{width:40px; height:40px; border-radius:12px; background:linear-gradient(180deg, rgba(106,166,255,.3), rgba(106,166,255,.05)); display:grid; place-items:center; border:1px solid var(--ring)}
+
+    .section{padding:56px 0}
+    .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:24px}
+
+    .pricing{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .price-card{padding:20px}
+    .price-card h3{margin:0 0 10px}
+    .price{font-size:32px; font-weight:800}
+    .badge{display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); font-size:12px}
+
+    form{display:grid; gap:12px}
+    input, textarea{background:rgba(255,255,255,.04); color:var(--text); border:1px solid rgba(255,255,255,.16); border-radius:12px; padding:12px 14px; font:inherit}
+    input:focus, textarea:focus{outline:none; border-color:var(--ring); box-shadow:0 0 0 6px rgba(106,166,255,.1)}
+
+    footer{padding:30px 0; border-top:1px solid rgba(255,255,255,.08); color:#bcd}
+
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .features{grid-template-columns:1fr}
+      .pricing{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .links{display:none}
+      .menu-btn{display:inline-flex}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="logo" aria-hidden="true"></span> Nova</div>
+      <nav class="links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-btn" aria-expanded="false" aria-controls="mobileMenu" id="menuBtn">☰</button>
+      <a class="cta" href="#contact">Get Started</a>
+    </div>
+    <div id="mobileMenu" class="container" hidden>
+      <div class="card" style="margin: 0 0 14px; padding:12px; display:grid; gap:6px">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">New • Lightning Fast Setup</span>
+        <h1 class="title">Build a clean site in minutes.</h1>
+        <p class="subtitle">This starter gives you polished styles, responsive layout, and accessible patterns. Copy, paste, and ship.</p>
+        <div class="actions">
+          <a class="btn" href="#features">See Features</a>
+          <a class="btn secondary" href="#pricing">View Pricing</a>
+        </div>
+      </div>
+      <div class="card mock">
+        <div class="bubble a">✨ Smooth gradients</div>
+        <div class="bubble b">✅ Ready to customize</div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="features">
+        <article class="card feature">
+          <div class="icon" aria-hidden="true">⚡</div>
+          <div>
+            <h3>Fast</h3>
+            <p class="subtitle">Lightweight HTML, CSS and minimal JS. Loads fast on any device.</p>
+          </div>
+        </article>
+        <article class="card feature">
+          <div class="icon" aria-hidden="true">♿</div>
+          <div>
+            <h3>Accessible</h3>
+            <p class="subtitle">Semantic tags, proper labels, and focus styles built in.</p>
+          </div>
+        </article>
+        <article class="card feature">
+          <div class="icon" aria-hidden="true">🎨</div>
+          <div>
+            <h3>Stylish</h3>
+            <p class="subtitle">Modern glassy cards, soft shadows, and fluid typography.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About / Content -->
+    <section class="section grid-2">
+      <div class="card" style="padding:22px">
+        <h2>Why Nova?</h2>
+        <p class="subtitle">Use this as a base for a portfolio, startup landing page, product, or event. Replace text and adjust colors in <code>:root</code> for instant re‑branding.</p>
+        <ul>
+          <li>Single file — easy to host anywhere</li>
+          <li>Responsive grid & components</li>
+          <li>Works great offline demos</li>
+        </ul>
+      </div>
+      <div class="card" style="padding:22px">
+        <h2>What’s Inside</h2>
+        <p class="subtitle">Header, hero, feature list, pricing table, and contact form with simple validation.</p>
+        <ul>
+          <li>Sticky, blurred nav with mobile menu</li>
+          <li>Focus rings & keyboard support</li>
+          <li>Clean, adaptable design tokens</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section">
+      <h2>Simple Pricing</h2>
+      <div class="pricing">
+        <div class="card price-card">
+          <span class="badge">Starter</span>
+          <h3>Personal Site</h3>
+          <div class="price">₹0</div>
+          <p class="subtitle">Copy the file, change text, done.</p>
+          <a class="btn" href="#contact">Use Starter</a>
+        </div>
+        <div class="card price-card">
+          <span class="badge">Popular</span>
+          <h3>Pro</h3>
+          <div class="price">₹499</div>
+          <p class="subtitle">Extra sections + email setup guide.</p>
+          <a class="btn" href="#contact">Go Pro</a>
+        </div>
+        <div class="card price-card">
+          <span class="badge">Team</span>
+          <h3>Business</h3>
+          <div class="price">₹1,999</div>
+          <p class="subtitle">Priority help & custom tweaks.</p>
+          <a class="btn" href="#contact">Contact Sales</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section grid-2">
+      <div>
+        <h2>Contact</h2>
+        <p class="subtitle">Send a quick message. The form checks required fields before sending.</p>
+      </div>
+      <form id="contactForm" class="card" style="padding:18px" novalidate>
+        <label>
+          <span>Name</span>
+          <input id="name" name="name" autocomplete="name" required placeholder="Your name" />
+        </label>
+        <label>
+          <span>Email</span>
+          <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+        </label>
+        <label>
+          <span>Message</span>
+          <textarea id="message" name="message" rows="4" required placeholder="How can we help?"></textarea>
+        </label>
+        <button type="submit" class="cta" style="justify-content:center">Send Message</button>
+        <p id="formNote" class="subtitle" role="status" aria-live="polite" style="margin:0"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <div>© <span id="year"></span> Nova. All rights reserved.</div>
+      <div style="display:flex; gap:12px">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+      mobileMenu.hidden = expanded;
+    });
+
+    // Form validation + fake submit
+    const form = document.getElementById('contactForm');
+    const note = document.getElementById('formNote');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = data.get('name')?.toString().trim();
+      const email = data.get('email')?.toString().trim();
+      const message = data.get('message')?.toString().trim();
+      if(!name || !email || !message){
+        note.textContent = 'Please fill all fields.';
+        return;
+      }
+      const emailOk = /.+@.+\..+/.test(email);
+      if(!emailOk){ note.textContent = 'Enter a valid email.'; return; }
+      note.textContent = 'Thanks! Your message was received (demo only).';
+      form.reset();
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
